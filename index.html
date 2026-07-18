@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToDoリスト</title>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="header">
+    <h1>ToDoリスト</h1>
+    <p>期限を入力して可視化、達成したら消そう</p>
+  </header>
+
+  <div class="stats">
+    <div class="card">
+      <h2 id="activeCount">0</h2>
+      <p>未達成</p>
+    </div>
+
+    <div class="card">
+      <h2 id="overdueCount">0</h2>
+      <p>期限超過</p>
+    </div>
+
+    <div class="card">
+      <h2 id="doneCount">0</h2>
+      <p>完了済み</p>
+    </div>
+  </div>
+
+  <!-- タスク追加フォーム -->
+  <section class="form-section">
+
+    <input
+      type="text"
+      id="taskTitle"
+      placeholder="タスク名"
+    >
+    <label for="taskPriority">期限</label>
+    <input
+      type="date"
+      id="taskDate"
+    >
+  
+    <label for="taskPriority">優先度</label>
+    
+    <select id="taskPriority">
+      <option value="high">高</option>
+      <option value="medium" selected>中</option>
+      <option value="low">低</option>
+    </select>
+
+    <button id="addTask">
+      タスク追加
+    </button>
+
+  </section>
+
+  <!-- 表示切替 -->
+  <div class="view-buttons">
+
+    <button id="boardView">
+      未完了ボード
+    </button>
+
+    <button id="allView">
+      すべて
+    </button>
+
+  </div>
+
+  <!-- ボード表示 -->
+  <div id="boardContainer" class="board">
+
+  </div>
+
+  <!-- 一覧表示 -->
+  <div id="listContainer" class="list" style="display:none;">
+
+  </div>
+
+  <!-- タスク詳細モーダル -->
+  <div id="taskModal" class="modal" style="display:none;">
+
+    <div class="modal-content">
+
+      <h2 id="modalTitle"></h2>
+
+      <p id="modalDate"></p>
+
+      <p id="modalPriority"></p>
+
+      <button id="completeTask">
+        完了
+      </button>
+
+      <button id="deleteTask">
+        削除
+      </button>
+
+      <button id="closeModal">
+        閉じる
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
